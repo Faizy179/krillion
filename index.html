@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <title>krillion · Ocean Trivia</title>
+  <meta name="theme-color" content="#0b315c">
+  <meta name="description" content="How deep can you dive in seven answers? Play a pixel art trivia game where unexpected answers are worth more.">
+  <link rel="icon" href="krill.svg">
+  <link rel="preload" as="image" href="coast.png">
+  <link rel="stylesheet" href="tide.css">
+  <link rel="stylesheet" href="dive.css">
+  <script defer src="legacy.js"></script>
+  <script defer src="questions.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="sea.js"></script>
+  <script defer src="catch.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <svg class="definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-infinity" viewBox="0 0 22 14"><path fill-rule="evenodd" d="M2 2h2V1h4v1h2v2h2V2h2V1h4v1h2v2h1v6h-1v2h-2v1h-4v-1h-2v-2h-2v2H8v1H4v-1H2v-2H1V4h1zm2 3v4h1v1h2V9h1V8h1V6H8V5H7V4H5v1zm14 0h-1V4h-2v1h-1v1h-1v2h1v1h1v1h2V9h1z"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 18 18"><path d="M1 6h3V5h1V4h2V3h2v12H7v-1H5v-1H4v-1H1zm10 0h1v1h1v4h-1v1h-1zm2-3h1v1h1v1h1v2h1v4h-1v2h-1v1h-1v1h-1v-2h1v-2h1V7h-1V5h-1z"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 18 18"><path d="M1 6h3V5h1V4h2V3h2v12H7v-1H5v-1H4v-1H1zm10 0h2v2h2V6h2v2h-2v2h2v2h-2v-2h-2v2h-2v-2h2V8h-2z"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 18 18"><path fill-rule="evenodd" d="M7 1h4v2h2V2h2v1h1v2h-1v2h2v4h-2v2h1v2h-1v1h-2v-1h-2v2H7v-2H5v1H3v-1H2v-2h1v-2H1V7h2V5H2V3h1V2h2v1h2zm0 5v1H6v4h1v1h4v-1h1V7h-1V6z"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 16 16"><path d="M1 14V8h3v6zm5 0V2h4v12zm6 0V5h3v9z"/></symbol>
+      <symbol id="i-book" viewBox="0 0 18 16"><path fill-rule="evenodd" d="M1 2h6v1h4V2h6v12h-6v1H7v-1H1zm2 2v8h4v1h1V5H7V4zm12 0h-4v1h-1v8h1v-1h4z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 14 16"><path d="M1 1h2v1h2v1h2v2h2v1h2v1h2v2h-2v1H9v1H7v2H5v1H3v1H1z"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 3h3V1h2v2h4V1h2v2h3v12H1zm2 4v6h10V7zm2 1h2v2H5zm4 0h2v2H9z"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 16 16"><path fill="#f39017" d="M3 2h10v6h-2v2H9v3h3v2H4v-2h3v-3H5V8H3z"/><path fill="#ffde43" fill-rule="evenodd" d="M3 1h10v1h3v4h-1v1h-2v1h-2v1H9v1H7V9H5V8H3V7H1V6H0V2h3zm0 2H1v2h1v1h1zm10 0v3h1V5h1V3zM5 13h6v1H5z"/><path fill="#fffcbb" d="M4 2h2v4H4z"/></symbol>
+      <symbol id="i-close" viewBox="0 0 16 16"><path d="M2 2h2v2h2v2h4V4h2V2h2v3h-2v2h-2v2h2v2h2v3h-2v-2h-2v-2H6v2H4v2H2v-3h2V9h2V7H4V5H2z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M5 1h6v1h2v2h2v8h-2v2h-2v1H5v-1H3v-2H1V4h2V2h2zm0 2v1H4v1H3v6h1v1h1v1h6v-1h1v-1h1V5h-1V4h-1V3zm2 1h2v4h2v2H7z"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 16 16"><path d="M1 4h2V2h4v2h2V2h4v2h2v5h-2v2h-2v2H9v2H7v-2H5v-2H3V9H1z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2 2h12v2H2zm0 5h12v2H2zm0 5h12v2H2z"/></symbol>
+      <symbol id="i-star" viewBox="0 0 13 13"><path d="M6 0h1v4h1v1h1v1h4v1H9v1H8v1H7v4H6V9H5V8H4V7H0V6h4V5h1V4h1z"/></symbol>
+    </defs>
+  </svg>
+  <div class="ocean" aria-hidden="true">
+    <div class="ocean-deep"></div><div class="ocean-sky"></div>
+    <canvas id="waves"></canvas>
+    <div class="sub" id="sub"><img src="sub.svg" alt=""></div>
+    <div id="swimmer"><img src="krill.svg" alt=""></div>
+  </div>
+  <header>
+    <button class="panel mode" id="mode" aria-label="Game mode, Unlimited"><svg><use href="#i-infinity"/></svg><span>Unlimited</span><i></i></button>
+    <div id="metrics" hidden><strong id="depth">0 m</strong><span id="points">0 pts</span></div>
+    <div id="instruments" hidden>
+      <div class="readout"><span>Depth</span><strong id="dive-depth">0m</strong></div>
+      <div class="progress">
+        <div class="tracker" id="tracker" role="img"></div>
+        <span id="counter"></span>
+      </div>
+      <div class="readout"><span>Score</span><strong id="dive-score">0</strong></div>
+    </div>
+    <div class="buttons">
+      <button class="panel square" id="audio" title="Mute sound" aria-label="Mute sound"><svg><use href="#i-sound"/></svg></button>
+      <button class="panel square" id="options" title="Settings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section id="home">
+      <div class="intro">
+        <h1><img src="title.svg" alt="krillion"><svg class="spark s1"><use href="#i-star"/></svg><svg class="spark s2"><use href="#i-star"/></svg><svg class="spark s3"><use href="#i-star"/></svg></h1>
+        <p>The rarer your answer, the deeper you dive.</p>
+      </div>
+      <div class="menu">
+        <button class="primary launch" id="play"><svg><use href="#i-play"/></svg><span>Start dive</span></button>
+        <p class="rules" id="rules">7 prompts <b>•</b> 25s each</p>
+        <nav><button id="help" class="secondary"><svg><use href="#i-book"/></svg>How to play</button><button class="secondary" id="log"><svg><use href="#i-chart"/></svg>Dive log</button></nav>
+      </div>
+      <div class="best"><svg><use href="#i-trophy"/></svg>Best depth <strong id="record">0 m</strong></div>
+    </section>
+    <section id="run" hidden>
+      <div id="ruler" aria-hidden="true">
+        <div id="marks"></div>
+        <div id="pointer">You</div>
+      </div>
+      <div id="playfield"></div>
+    </section>
+    <section id="results" hidden></section>
+  </main>
+  <dialog id="dialog" aria-labelledby="modal-title">
+    <div class="dialog-inner">
+      <button id="close" class="close square" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      <div id="modal"></div>
+    </div>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <noscript>Please enable JavaScript to play krillion.</noscript>
+</body>
+</html>
