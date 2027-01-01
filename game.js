@@ -1,9 +1,10 @@
 'use strict';
 (() => {
   const $=s=>document.getElementById(s);
-  const deck=questions.map(Tide.compile);
+  const deck=Tide.lazyDeck(questions,{retired:Tide.retiredIds});
+  const playableCount=deck.filter(p=>!p.retired).length;
   // Legacy IDs are read only for pre-update history and unfinished games.
-  const bank=legacyQuestions.map(Tide.compile).concat(deck);
+  const bank=Tide.lazyDeck(legacyQuestions).concat(deck);
   const offset=legacyQuestions.length;
   const key='rare-tide-save-v1';
   const modes={
@@ -113,19 +114,12 @@
       if(phase==='reveal')showAnswer();else ask(run.remaining,run.draft||'');
       return;
     }
-    const first=mode==='classic'&&!save.introPlayed;
-    const featured=first?[
-      'Name a country with a coastline',
-      'Name a species of great ape',
-      'Name a body part people have exactly two of (like ears)'
-    ]:[];
-    const selection=mode==='daily'?Tide.daily(deck,date):Tide.deal(deck,save.seen,Math.random,featured);
+    const selection=mode==='daily'?Tide.daily(deck,date):Tide.deal(deck,save.seen);
     const ids=selection.map(id=>offset+id);
-    if(first)save.introPlayed=true;
     if(mode!=='daily'){
-      const history=save.seen.filter(id=>!selection.includes(id)).concat(selection);
+      const history=save.seen.filter(id=>deck[id]&&!deck[id].retired&&!selection.includes(id)).concat(selection);
       // On completing a rotation, retain the latest set to avoid immediate repeats.
-      save.seen=history.length>=deck.length?selection:history;
+      save.seen=history.length>=playableCount?selection:history;
     }
     run={mode,date,ids,entries:[],assist:save.assist};
     view('run');Sea.scene(true);stats();ask();
@@ -166,6 +160,8 @@
     phase='ask';remaining=ms;track();Sea.result(false);
     document.body.classList.remove('descending','revealed');
     const n=run.entries.length+1, timed=run.mode!=='free', item=bank[run.ids[n-1]];
+    // Prepare just this prompt before the answer countdown starts.
+    item.warm();
     $('playfield').innerHTML=`
       <form id="guess" novalidate>
         <div class="prompt-area">
@@ -334,7 +330,7 @@
         <p>Less obvious answers take you deeper. If the prompt asks for a pasta shape, spaghetti earns 10 points and orecchiette earns 85.</p>
         <div class="rare-list">${Tide.levels.map(l=>`<div style="--tone:${l.color}">${l.name}<b>${l.points} pts</b></div>`).join('')}</div>
         <p>Each point takes you <strong>10 metres</strong> down. A 100-point answer takes you 1,000 m.</p>
-        <p>There are ${deck.length.toLocaleString('en-US')} prompts. Some prompts have fewer than five tiers. If a guess misses, try another spelling or a different answer.</p>
+        <p>There are ${playableCount.toLocaleString('en-US')} prompts. Some prompts have fewer than five tiers. If a guess misses, try another spelling or a different answer.</p>
         <button class="primary wide" data-act="close">Got it</button>`;
     }else if(name==='settings'||name==='pause'){
       html=heading(name==='pause'?'Dive paused':'Settings')+

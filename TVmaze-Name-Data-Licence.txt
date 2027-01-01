@@ -1,0 +1,15 @@
+TVMaze title metadata
+
+Source: TVmaze (https://www.tvmaze.com/)
+Public API: https://www.tvmaze.com/api
+License: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+This separate title catalog is based on the TVmaze public show index
+retrieved December 30, 2026. Changes: extracted names only, filtered by
+first air date and first-listed broadcast network or web channel, omitted
+selected inappropriate titles, normalized and deduplicated the names,
+and grouped unique titles by relevant prompts and estimated rarity.
+The resulting catalog (tvmaze-name-bank.js) is shared under CC BY-SA 4.0.
+No episode descriptions, images, streams, or video/audio are included.
+TVmaze does not endorse this project.
